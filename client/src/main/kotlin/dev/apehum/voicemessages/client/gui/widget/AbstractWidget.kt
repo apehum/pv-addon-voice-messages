@@ -8,6 +8,8 @@ import net.minecraft.client.gui.components.AbstractWidget as MinecraftAbstractWi
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.client.input.MouseButtonEvent
 *///?}
+//? if >=26.4
+/*import net.minecraft.client.gui.GuiGraphics*/
 
 abstract class AbstractWidget(
     x: Int,
@@ -16,6 +18,18 @@ abstract class AbstractWidget(
     height: Int,
     message: Component,
 ) : MinecraftAbstractWidget(x, y, width, height, message) {
+    //? if >=26.4 {
+    /*final override fun renderWidget(guiGraphics: GuiGraphics) =
+        renderWidget(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), guiGraphics.partialTicks())
+
+    protected abstract fun renderWidget(
+        guiGraphics: GuiGraphics,
+        mouseX: Int,
+        mouseY: Int,
+        partialTick: Float,
+    )
+    *///?}
+
     //? if >=1.21.11 {
     /*final override fun onClick(
         event: MouseButtonEvent,

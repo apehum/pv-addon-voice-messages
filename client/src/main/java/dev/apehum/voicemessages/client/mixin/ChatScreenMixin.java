@@ -108,6 +108,7 @@ abstract class ChatScreenMixin extends Screen {
                 voicemessages$senderMenu
         ));
 
+        //? if <26.4
         addRenderableOnly(voicemessages$senderMenu);
 
         this.voicemessages$inputX = input.getX();
@@ -117,7 +118,7 @@ abstract class ChatScreenMixin extends Screen {
 
     //~ if >=26.1 'render' -> 'extractRenderState'
     @Inject(method = "render", at = @At("HEAD"))
-    private void voicemessages$swapInputForRecording(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+    private void voicemessages$swapInputForRecording(CallbackInfo ci) {
         if (voicemessages$recordingBar == null) {
             return;
         }
@@ -127,11 +128,19 @@ abstract class ChatScreenMixin extends Screen {
         boolean active = session != null && session.isActive();
         boolean available = active || (session != null && session.canRecord());
 
+        boolean draftVisible = active && !recording;
+
+        //? if >=26.4 {
+        /*voicemessages$recordButton.setVisible(available && !active);
+        voicemessages$recordingBar.setVisible(recording);
+        voicemessages$draftBar.setVisible(draftVisible);
+        *///?} else {
         voicemessages$recordButton.visible = available && !active;
         voicemessages$recordingBar.visible = recording;
-        voicemessages$draftBar.visible = active && !recording;
+        voicemessages$draftBar.visible = draftVisible;
+        //?}
 
-        if (!voicemessages$draftBar.visible) {
+        if (!draftVisible) {
             voicemessages$senderMenu.close();
         }
 
@@ -146,11 +155,25 @@ abstract class ChatScreenMixin extends Screen {
         }
     }
 
+    //? if >=26.4 {
+    /*@Inject(method = "extractRenderState", at = @At("TAIL"))
+    private void voicemessages$renderSenderMenu(GuiGraphics guiGraphics, CallbackInfo ci) {
+        if (voicemessages$senderMenu != null) {
+            voicemessages$senderMenu.extractRenderState(guiGraphics);
+        }
+    }
+
+    @WrapWithCondition(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/CommandSuggestions;extractRenderState(Lnet/minecraft/client/gui/GuiGraphics;)V"))
+    private boolean voicemessages$hideSuggestionsWithInput(CommandSuggestions suggestions, GuiGraphics guiGraphics) {
+        return input.isVisible();
+    }
+    *///?} else {
     //~ if >=26.1 'render' -> 'extractRenderState'
     @WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/CommandSuggestions;render(Lnet/minecraft/client/gui/GuiGraphics;II)V"))
     private boolean voicemessages$hideSuggestionsWithInput(CommandSuggestions suggestions, GuiGraphics guiGraphics, int mouseX, int mouseY) {
         return input.isVisible();
     }
+    //?}
 
     //? if >=1.21.11 {
     /*@Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)

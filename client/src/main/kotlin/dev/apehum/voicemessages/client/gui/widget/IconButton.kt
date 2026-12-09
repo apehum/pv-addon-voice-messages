@@ -10,8 +10,11 @@ import su.plo.lib.mod.client.render.gui.GuiCursor
 import su.plo.lib.mod.client.render.gui.GuiRenderContext
 import java.awt.Color
 
-//? if >=1.21.11
-/*import net.minecraft.client.renderer.RenderPipelines*/
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline
+*///?} else if >=1.21.11 {
+/*import net.minecraft.client.renderer.RenderPipelines
+*///?}
 
 private const val ICON_SIZE = 8
 
@@ -49,7 +52,9 @@ open class IconButton(
         if (background) {
             val sprite = if (isHoveredOrFocused) BUTTON_HOVER_SPRITE else BUTTON_SPRITE
 
-            //? if >=1.21.11 {
+            //? if >=26.4 {
+            /*guiGraphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, width, height)
+            *///?} else if >=1.21.11 {
             /*guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, width, height)
             *///?} else {
             guiGraphics.blitSprite(sprite, x, y, width, height)

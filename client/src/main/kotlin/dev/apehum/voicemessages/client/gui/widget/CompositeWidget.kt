@@ -22,8 +22,12 @@ abstract class CompositeWidget(
         mouseY: Int,
         partialTick: Float,
     ) {
+        //? if >=26.4 {
+        /*children.forEach { it.extractRenderState(guiGraphics) }
+        *///?} else {
         //~ if >=26.1 'render' -> 'extractRenderState'
         children.forEach { it.render(guiGraphics, mouseX, mouseY, partialTick) }
+        //?}
     }
 
     override fun handleMouseClicked(input: MouseInput): Boolean {

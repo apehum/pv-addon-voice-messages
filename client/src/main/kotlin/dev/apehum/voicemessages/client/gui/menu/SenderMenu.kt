@@ -64,8 +64,12 @@ class SenderMenu : AbstractWidget(0, 0, 0, 0, Component.empty()) {
         *///?}
 
         place(page)
+        //? if >=26.4 {
+        /*page.extractRenderState(guiGraphics)
+        *///?} else {
         //~ if >=26.1 'render' -> 'extractRenderState'
         page.render(guiGraphics, mouseX, mouseY, partialTick)
+        //?}
 
         //? if <1.21.6
         guiGraphics.pose().popPose()

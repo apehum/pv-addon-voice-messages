@@ -171,6 +171,7 @@ repositories {
     mavenCentral()
     mavenLocal()
     maven("https://repo.plasmoverse.com/releases")
+    maven("https://libraries.minecraft.net/") { content { includeGroup("org.lwjgl") } }
 }
 
 dependencies {
@@ -262,10 +263,17 @@ stonecutter {
 
     replacements.string(current.parsed >= "26.3") {
         replace("com.mojang.blaze3d.pipeline.BindGroupLayout", "com.mojang.renderpearl.api.pipeline.BindGroupLayout")
-        replace("com.mojang.blaze3d.pipeline.RenderPipeline", "com.mojang.renderpearl.api.pipeline.RenderPipeline")
         replace("com.mojang.blaze3d.shaders.UniformType", "com.mojang.renderpearl.api.pipeline.UniformType")
         replace("com.mojang.blaze3d.buffers.GpuBuffer", "com.mojang.renderpearl.api.buffers.GpuBuffer")
         replace("com.mojang.blaze3d.systems.RenderPass", "com.mojang.renderpearl.api.commands.RenderPass")
+    }
+
+    replacements.string(current.parsed >= "26.3" && current.parsed < "26.4") {
+        replace("com.mojang.blaze3d.pipeline.RenderPipeline", "com.mojang.renderpearl.api.pipeline.RenderPipeline")
+    }
+
+    replacements.string(current.parsed >= "26.4") {
+        replace("isHoveredOrFocused", "isHighlighted")
     }
 }
 

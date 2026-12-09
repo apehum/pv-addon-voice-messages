@@ -10,12 +10,13 @@ packetevents = "2.14.0"
 discordsrv = "1.30.5"
 
 plasmovoice = "2.2.0-beta.3"
-pv-client = "2.2.0-beta.3"
+pv-client = "2.2.0"
 pv-gradle-plugin = "1.2.0"
 run-paper = "3.1.0"
 buildconfig = "5.7.0"
 publish = "0.35.0"
 modstitch = "0.8.5"
+loom = "1.19.7"
 
 slib = "1.1.4"
 oggus = "1.2.0"
@@ -44,3 +45,4 @@ buildconfig = { id = "com.github.gmazzo.buildconfig", version.ref = "buildconfig
 runpaper = { id = "xyz.jpenilla.run-paper", version.ref = "run-paper" }
 publish = { id = "com.vanniktech.maven.publish", version.ref = "publish" }
 modstitch = { id = "dev.isxander.modstitch.base", version.ref = "modstitch" }
+loom = { id = "fabric-loom", version.ref = "loom" }

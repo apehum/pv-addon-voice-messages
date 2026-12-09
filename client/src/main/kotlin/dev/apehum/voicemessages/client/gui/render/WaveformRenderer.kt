@@ -5,13 +5,22 @@ import su.plo.lib.mod.client.render.gui.GuiColorPipeline
 import su.plo.lib.mod.client.render.gui.GuiRenderContext
 import java.awt.Color
 
+//? if >=26.4 {
+/*import com.mojang.blaze3d.vertex.DefaultVertexFormat
+import com.mojang.renderpearl.api.pipeline.BlendFunction
+import com.mojang.renderpearl.api.pipeline.ColorTargetState
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
+import net.minecraft.client.gui.GuiPipeline
+import net.minecraft.client.renderer.BindGroupLayouts
+import net.minecraft.client.renderer.pipeline.RenderPipelines
+*///?} else if >=1.21.6
+/*import dev.apehum.voicemessages.client.mixin.RenderPipelinesAccessor*/
 //? if >=26.2
 /*import com.mojang.blaze3d.pipeline.BindGroupLayout*/
 //? if >=1.21.6 {
 /*import dev.apehum.voicemessages.client.modResource
 import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.blaze3d.shaders.UniformType
-import dev.apehum.voicemessages.client.mixin.RenderPipelinesAccessor
 import org.joml.Vector2f
 *///?} else {
 import org.joml.Vector3f
@@ -102,7 +111,28 @@ private fun writeParameters(
 }
 //?}
 
-//? if >=26.2 {
+//? if >=26.4 {
+/*private val WAVEFORM_SHADER = modResource("core/waveform")
+
+private val WAVEFORM_PIPELINE =
+    GuiColorPipeline(
+        GuiPipeline.of {
+            RenderPipeline
+                .builder(RenderPipelines.GLOBALS_SNIPPET)
+                .withLocation(modResource("pipeline/waveform"))
+                .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+                .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+                .withBindGroupLayout(
+                    BindGroupLayout.builder().withUniform(WAVEFORM_UNIFORM, UniformType.UNIFORM_BUFFER).build(),
+                ).withVertexShader(WAVEFORM_SHADER)
+                .withFragmentShader(WAVEFORM_SHADER)
+                .withColorTargetState(ColorTargetState(BlendFunction.TRANSLUCENT))
+                .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+                .withPrimitiveTopology(PrimitiveTopology.QUADS)
+                .build()
+        },
+    )
+*///?} else if >=26.2 {
 /*private val WAVEFORM_SHADER = modResource("core/waveform")
 
 private val WAVEFORM_PIPELINE =

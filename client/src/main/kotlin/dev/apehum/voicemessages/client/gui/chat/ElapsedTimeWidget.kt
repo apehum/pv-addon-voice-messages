@@ -2,8 +2,8 @@ package dev.apehum.voicemessages.client.gui.chat
 
 import dev.apehum.voicemessages.client.VoiceMessagesClient
 import dev.apehum.voicemessages.client.gui.render.TEXT_HEIGHT
+import dev.apehum.voicemessages.client.gui.widget.AbstractWidget
 import net.minecraft.client.gui.GuiGraphics
-import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.narration.NarratedElementType
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.network.chat.Component

@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.buildconfig)
     alias(libs.plugins.runpaper)
     alias(libs.plugins.modstitch) apply false
+    alias(libs.plugins.loom) apply false
 }
 
 dependencies {
