@@ -1,2 +1,1 @@
-- Fixed voice messages being plain `[vm:UUID]` in chat on Paper servers without `packetevents` installed.
-- Added [DiscordSRV integration](https://github.com/apehum/pv-addon-voice-messages#discordsrv), `packetvents` is required for integration to work.
+- Added support for 26.4.
