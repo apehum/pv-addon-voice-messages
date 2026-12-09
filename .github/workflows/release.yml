@@ -191,3 +191,24 @@ jobs:
         github-prerelease: ${{ inputs.release-type != 'release' }}
         github-commitish: ${{ github.sha }}
         changelog-file: changelog.md
+
+  crowdin:
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+    - name: Upload sources to Crowdin
+      uses: crowdin/github-action@v3.6.1
+      with:
+        upload_sources: true
+        upload_translations: false
+        download_translations: false
+        push_translations: false
+        create_pull_request: false
+      env:
+        CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
+        CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}

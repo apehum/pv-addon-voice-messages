@@ -1,0 +1,11 @@
+project_id_env: CROWDIN_PROJECT_ID
+api_token_env: CROWDIN_PERSONAL_TOKEN
+preserve_hierarchy: true
+
+files:
+  - source: client/src/main/resources/assets/pv_addon_voice_messages/lang/en_us.json
+    dest: /client/voice_messages.json
+    translation: /%locale%/client/voice_messages.json
+  - source: src/main/resources/voice_messages/languages/en_us.toml
+    dest: /server/voice_messages.toml
+    translation: /%locale%/server/voice_messages.toml
